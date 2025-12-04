@@ -1,51 +1,87 @@
-.pokemon-card {
-  max-width: 500px;
-  margin: 2rem auto;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  color: white;
-  width: 100%; /* bug: conflito com max-width */
+/* ------------------ RESET INTERNO ------------------ */
+.pokemon-card * {
+  box-sizing: border-box;
 }
 
+/* ------------------ CARD BASE ------------------ */
+.pokemon-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #e51c23, #c21807);
+  box-shadow:
+    0 0 10px rgba(255, 0, 0, .25),
+    inset 0 0 40px rgba(255, 255, 255, .1);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Efeito de holograma */
+.pokemon-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0) 10%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0) 90%
+  );
+  transform: skewX(-20deg);
+  animation: hologram 3s linear infinite;
+}
+
+@keyframes hologram {
+  0% { transform: translateX(-200%) skewX(-20deg); }
+  100% { transform: translateX(200%) skewX(-20deg); }
+}
+
+/* ------------------ HEADER ------------------ */
 .pokemon-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
 }
 
 .pokemon-nome {
-  font-size: 2rem;
-  text-transform: capitalize;
+  font-size: 2.2rem;
   margin: 0;
-  color: #fff;
+  text-transform: capitalize;
+  letter-spacing: 1px;
 }
 
 .pokemon-id {
-  font-size: 1.2rem;
-  opacity: 0.8;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 0.3rem 0.8rem;
-  border-radius: 10px;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.2);
+  padding: .3rem .8rem;
+  border-radius: 8px;
 }
 
+/* ------------------ IMAGEM ------------------ */
 .pokemon-imagem-container {
   text-align: center;
-  margin-bottom: 1.5rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
+  margin: 2rem 0;
   padding: 1rem;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
 }
 
 .pokemon-imagem {
-  width: 200px;
-  height: 200px;
-  object-fit: contain; /* bug: deveria ser cover? */
-  transform: rotate(180deg); /* bug engraçado: pokemon de cabeça pra baixo! */
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transition: transform .4s ease;
 }
 
+.pokemon-imagem:hover {
+  transform: scale(1.1);
+}
+
+/* ------------------ INFO GERAL ------------------ */
 .pokemon-info {
   display: flex;
   flex-direction: column;
@@ -53,72 +89,94 @@
 }
 
 .info-section {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255,255,255,0.1);
   padding: 1rem;
-  border-radius: 10px;
+  border-radius: 15px;
 }
 
 .info-section h3 {
-  margin-top: 0;
-  margin-bottom: 0.8rem;
-  font-size: 1.2rem;
+  margin: 0 0 .8rem 0;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  opacity: .9;
 }
 
+/* ------------------ TIPOS ------------------ */
 .tipos-container {
   display: flex;
-  gap: 0.5rem;
+  gap: .6rem;
   flex-wrap: wrap;
 }
 
 .tipo-badge {
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: bold;
+  padding: .4rem 1rem;
+  border-radius: 50px;
+  font-size: .9rem;
   text-transform: capitalize;
-  background: rgba(255, 255, 255, 0.3);
-  color: black; /* bug: texto preto no fundo branco transparente */
+  font-weight: 700;
+  color: #fff;
 }
 
+/* Cores por tipo */
+.tipo-fire { background: #F08030; }
+.tipo-water { background: #6890F0; }
+.tipo-grass { background: #78C850; }
+.tipo-electric { background: #F8D030; color: #000; }
+.tipo-ice { background: #98D8D8; color: #000; }
+.tipo-fighting { background: #C03028; }
+.tipo-poison { background: #A040A0; }
+.tipo-ground { background: #E0C068; color: #000; }
+.tipo-flying { background: #A890F0; }
+.tipo-psychic { background: #F85888; }
+.tipo-bug { background: #A8B820; }
+.tipo-rock { background: #B8A038; }
+.tipo-ghost { background: #705898; }
+.tipo-dragon { background: #7038F8; }
+.tipo-dark { background: #705848; }
+.tipo-steel { background: #B8B8D0; color: #000; }
+.tipo-fairy { background: #F0B6BC; }
+
+/* ------------------ STATS ------------------ */
 .stats-container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
+  gap: .6rem;
 }
 
 .stat-item {
   display: flex;
   justify-content: space-between;
-  padding: 0.3rem;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
+  background: rgba(255,255,255,0.1);
+  padding: .4rem .6rem;
+  border-radius: 8px;
 }
 
 .stat-name {
   text-transform: capitalize;
-  opacity: 0.9;
+  opacity: .9;
 }
 
 .stat-value {
-  font-weight: bold;
+  font-weight: 800;
 }
 
+/* ------------------ HABILIDADES ------------------ */
 .habilidades-container {
   display: flex;
-  gap: 0.5rem;
+  gap: .6rem;
   flex-wrap: wrap;
 }
 
 .habilidade-badge {
-  padding: 0.4rem 0.8rem;
+  background: rgba(255,255,255,0.25);
   border-radius: 20px;
-  font-size: 0.9rem;
-  background: rgba(255, 255, 255, 0.3);
+  padding: .4rem .8rem;
+  font-size: .9rem;
   text-transform: capitalize;
 }
 
+/* ------------------ PESO E ALTURA ------------------ */
 .peso-altura {
   display: flex;
   gap: 1rem;
@@ -127,5 +185,4 @@
 .peso-altura p {
   margin: 0;
   font-size: 1rem;
-/* bug crítico: chave não fechada - CSS quebrado - falta } */
-
+}

@@ -14,4 +14,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-/* bug crítico: chave não fechada - CSS quebrado completamente */
+  background: #f5f7fb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
